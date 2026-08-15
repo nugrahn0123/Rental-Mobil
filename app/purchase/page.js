@@ -13,6 +13,16 @@ const formReveal = {
   visible: { opacity: 1, y: 0 }
 }
 
+const listReveal = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.12
+    }
+  }
+}
+
 export default function PurchasePage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -45,6 +55,8 @@ export default function PurchasePage() {
   return (
     <>
       <SiteHeader links={purchaseLinks} ctaLabel="Kembali ke Beranda" ctaHref="/" />
+      <motion.div className="floating-accent one" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.12 }} />
+      <motion.div className="floating-accent two" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }} />
 
       <motion.section className="form-section" initial="hidden" animate="visible" variants={formReveal}>
         <p className="eyebrow form-eyebrow">Booking Center · PrimeDrive</p>
@@ -58,7 +70,7 @@ export default function PurchasePage() {
         </p>
 
         <div className="form-panel">
-          <div className="booking-info">
+          <motion.div className="booking-info" variants={listReveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
             <div className="booking-info-row">
               <ClipboardList size={18} />
               <p>Layanan: Lepas kunci, dengan driver, corporate contract, drop-off bandara.</p>
@@ -67,7 +79,7 @@ export default function PurchasePage() {
               <MapPin size={18} />
               <p>Area: Makassar dan sekitarnya.</p>
             </div>
-          </div>
+          </motion.div>
 
           <form className="booking-form" onSubmit={handleSubmit}>
             <input type="text" name="nama" placeholder="Nama Lengkap" required />

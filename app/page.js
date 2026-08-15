@@ -18,6 +18,16 @@ const cardReveal = {
   visible: { opacity: 1, y: 0 }
 }
 
+const listReveal = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.1
+    }
+  }
+}
+
 export default function HomePage() {
   return (
     <>
@@ -31,33 +41,49 @@ export default function HomePage() {
         variants={sectionReveal}
         transition={{ duration: 0.45 }}
       >
-        <div className="hero-content">
-          <motion.p className="eyebrow" variants={cardReveal} transition={{ delay: 0.05 }}>
-            Company Profile · PrimeDrive Rental Mobil
-          </motion.p>
-          <motion.h1 variants={cardReveal} transition={{ delay: 0.12 }}>
-            Solusi Transportasi Korporat & Pribadi yang Profesional
-          </motion.h1>
-          <motion.p variants={cardReveal} transition={{ delay: 0.18 }}>
-            Layanan sewa mobil terpercaya untuk kebutuhan pribadi dan perusahaan, dengan armada terawat dan respons cepat 24/7.
-          </motion.p>
+        <div className="hero-grid">
+          <motion.div className="hero-copy" variants={cardReveal} transition={{ delay: 0.06 }}>
+            <p className="eyebrow">Company Profile · PrimeDrive Rental Mobil</p>
+            <h1>Solusi Transportasi Korporat & Pribadi yang Profesional</h1>
+            <p>
+              Layanan sewa mobil terpercaya untuk kebutuhan pribadi dan perusahaan, dengan armada terawat, driver berpengalaman, dan proses booking yang cepat.
+            </p>
 
-          <motion.div className="hero-cta" variants={cardReveal} transition={{ delay: 0.24 }}>
-            <Link href="/purchase" className="btn">
-              Booking Sekarang
-            </Link>
-            <Link href="#tentang" className="btn btn-secondary">
-              Lihat Profil Kami
-            </Link>
+            <div className="hero-cta">
+              <Link href="/purchase" className="btn">
+                Booking Sekarang
+              </Link>
+              <Link href="#tentang" className="btn btn-secondary">
+                Lihat Profil Kami
+              </Link>
+            </div>
+
+            <div className="hero-badges">
+              <span>24/7 Support</span>
+              <span>Armada Premium</span>
+              <span>Booking Cepat</span>
+            </div>
           </motion.div>
 
-          <motion.div className="hero-stats" variants={cardReveal} transition={{ delay: 0.3 }}>
-            {heroStats.map((stat) => (
-              <div key={stat.label}>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
+          <motion.div className="hero-panel" variants={cardReveal} transition={{ delay: 0.18 }}>
+            <div className="hero-panel-top">
+              <p>PrimeDrive Fleet Overview</p>
+              <strong>Siap jalan kapan saja</strong>
+            </div>
+
+            <div className="hero-panel-cards">
+              {heroStats.map((stat) => (
+                <div key={stat.label} className="hero-panel-card">
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="hero-panel-footnote">
+              <span>Area layanan Makassar dan sekitarnya</span>
+              <span>Respon cepat untuk pribadi dan corporate</span>
+            </div>
           </motion.div>
         </div>
       </motion.section>
@@ -71,7 +97,7 @@ export default function HomePage() {
           PrimeDrive adalah perusahaan rental mobil yang berfokus pada kualitas layanan, keamanan perjalanan, dan kenyamanan pelanggan. Kami melayani kebutuhan transportasi personal, keluarga, wisata, hingga operasional perusahaan dengan standar pelayanan premium.
         </p>
 
-        <div className="about-grid">
+        <motion.div className="about-grid" variants={listReveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           <motion.article variants={cardReveal} whileHover={{ y: -6 }}>
             <h3>Visi</h3>
             <p>Menjadi mitra transportasi terpercaya nomor satu di Indonesia Timur dengan layanan yang aman, cepat, dan konsisten.</p>
@@ -84,7 +110,7 @@ export default function HomePage() {
             <h3>Nilai Perusahaan</h3>
             <p>Integritas, profesionalisme, keselamatan, dan kepuasan pelanggan menjadi fondasi utama dalam setiap layanan kami.</p>
           </motion.article>
-        </div>
+        </motion.div>
       </motion.section>
 
       <motion.section className="layanan" id="layanan" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={sectionReveal}>
@@ -94,14 +120,14 @@ export default function HomePage() {
         <h2>Layanan Utama</h2>
         <p className="section-desc">Layanan fleksibel untuk kebutuhan individu, bisnis, dan perjalanan dinas.</p>
 
-        <div className="layanan-grid">
+        <motion.div className="layanan-grid" variants={listReveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           {services.map((service) => (
             <motion.article key={service.title} className="layanan-item" variants={cardReveal} whileHover={{ y: -6 }}>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </motion.section>
 
       <motion.section className="mobil" id="mobil" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={sectionReveal}>
@@ -111,7 +137,7 @@ export default function HomePage() {
         <h2>Armada Kami</h2>
         <p className="section-desc">Semua mobil menggunakan standar foto yang konsisten, kondisi unit real-time, dan inspeksi rutin sebelum keberangkatan.</p>
 
-        <div className="mobil-container">
+        <motion.div className="mobil-container" variants={listReveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }}>
           {fleet.map((vehicle) => (
             <motion.div key={vehicle.name} className="card fleet-card" variants={cardReveal} whileHover={{ y: -6 }}>
               <Image src={vehicle.image} alt={vehicle.alt} width={640} height={420} priority={vehicle.name === 'Toyota Avanza'} />
@@ -124,7 +150,7 @@ export default function HomePage() {
               </Link>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </motion.section>
 
       <motion.section className="harga" id="keunggulan" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={sectionReveal}>
@@ -134,14 +160,14 @@ export default function HomePage() {
         <h2>Kenapa Pilih Kami?</h2>
         <p className="section-desc">Kami hadir sebagai partner transportasi, bukan sekadar penyedia kendaraan.</p>
 
-        <div className="fitur">
+        <motion.div className="fitur" variants={listReveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           {advantages.map((item) => (
             <motion.div key={item} variants={cardReveal} whileHover={{ y: -6 }}>
               <Star size={18} />
               <span>{item}</span>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </motion.section>
 
       <motion.section className="testimoni" id="testimoni" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={sectionReveal}>
@@ -151,7 +177,7 @@ export default function HomePage() {
         <h2>Apa Kata Klien Kami</h2>
         <p className="section-desc">Testimoni pelanggan personal dan perusahaan yang telah menggunakan layanan PrimeDrive.</p>
 
-        <div className="testimoni-grid">
+        <motion.div className="testimoni-grid" variants={listReveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           {testimonials.map((testimonial) => (
             <motion.article key={testimonial.name} className="testimoni-card" variants={cardReveal} whileHover={{ y: -5 }}>
               <p>{testimonial.quote}</p>
@@ -159,7 +185,7 @@ export default function HomePage() {
               <span>{testimonial.role}</span>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </motion.section>
 
       <motion.section className="faq" id="faq" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={sectionReveal}>
@@ -169,14 +195,14 @@ export default function HomePage() {
         <h2>Pertanyaan yang Sering Diajukan</h2>
         <p className="section-desc">Berikut informasi umum terkait proses sewa mobil di PrimeDrive.</p>
 
-        <div className="faq-list">
+        <motion.div className="faq-list" variants={listReveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           {faqs.map((faq) => (
             <details key={faq.question}>
               <summary>{faq.question}</summary>
               <p>{faq.answer}</p>
             </details>
           ))}
-        </div>
+        </motion.div>
       </motion.section>
 
       <motion.section className="kontak" id="kontak" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={sectionReveal}>
@@ -186,7 +212,7 @@ export default function HomePage() {
         <h2>Hubungi Kami</h2>
         <p className="section-desc">Konsultasikan kebutuhan transportasi bisnis atau personal Anda bersama tim PrimeDrive.</p>
 
-        <div className="contact-list">
+        <motion.div className="contact-list" variants={listReveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           <p>
             <strong>Alamat:</strong> Jl. Pengayoman No. 88, Makassar
           </p>
@@ -196,7 +222,7 @@ export default function HomePage() {
           <p>
             <strong>Email:</strong> info@primedrive.id
           </p>
-        </div>
+        </motion.div>
 
         <div className="contact-grid">
           <div className="map-card">

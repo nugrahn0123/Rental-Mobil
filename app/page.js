@@ -89,6 +89,28 @@ export default function HomePage() {
               <span>Armada Premium</span>
               <span>Booking Cepat</span>
             </div>
+
+            <div className="hero-copy-bottom">
+              <div className="hero-copy-highlight">
+                <strong>Armada siap pakai</strong>
+                <p>Unit bersih, terawat, dan bisa dipilih sesuai kebutuhan perjalanan.</p>
+              </div>
+
+              <div className="hero-copy-mini-grid">
+                <div>
+                  <span>150+</span>
+                  <small>Unit Armada</small>
+                </div>
+                <div>
+                  <span>8 Tahun</span>
+                  <small>Pengalaman</small>
+                </div>
+                <div>
+                  <span>1 Klik</span>
+                  <small>Booking WhatsApp</small>
+                </div>
+              </div>
+            </div>
           </motion.div>
 
           <motion.div className="hero-panel" variants={cardReveal} transition={{ delay: 0.18 }}>

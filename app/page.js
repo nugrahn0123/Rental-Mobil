@@ -1,9 +1,10 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { BadgeCheck, CalendarDays, CarFront, MapPin, PhoneCall, ShieldCheck, Sparkles, Star, Users } from 'lucide-react'
+import { BadgeCheck, CalendarDays, CarFront, ChevronLeft, ChevronRight, MapPin, PhoneCall, ShieldCheck, Sparkles, Star, Users } from 'lucide-react'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import { advantages, fleet, faqs, heroStats, homeLinks, services, testimonials } from '../components/siteData'
@@ -28,7 +29,32 @@ const listReveal = {
   }
 }
 
+const heroFleet = fleet.map((vehicle, index) => ({
+  ...vehicle,
+  badge: index === 0 ? 'Best Seller' : index === 1 ? 'Executive Comfort' : index === 2 ? 'Premium SUV' : index === 3 ? 'City Car' : index === 4 ? 'Adventure Ready' : 'Group Travel'
+}))
+
 export default function HomePage() {
+  const [activeFleetIndex, setActiveFleetIndex] = useState(2)
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveFleetIndex((currentIndex) => (currentIndex + 1) % heroFleet.length)
+    }, 5000)
+
+    return () => window.clearInterval(interval)
+  }, [])
+
+  const activeFleet = heroFleet[activeFleetIndex]
+
+  function goToNextFleet() {
+    setActiveFleetIndex((currentIndex) => (currentIndex + 1) % heroFleet.length)
+  }
+
+  function goToPreviousFleet() {
+    setActiveFleetIndex((currentIndex) => (currentIndex - 1 + heroFleet.length) % heroFleet.length)
+  }
+
   return (
     <>
       <SiteHeader links={homeLinks} ctaLabel="Booking Sekarang" ctaHref="/purchase" />
@@ -66,12 +92,47 @@ export default function HomePage() {
           </motion.div>
 
           <motion.div className="hero-panel" variants={cardReveal} transition={{ delay: 0.18 }}>
-            <div className="hero-panel-top">
-              <p>PrimeDrive Fleet Overview</p>
-              <strong>Siap jalan kapan saja</strong>
+            <div className="hero-panel-media">
+              <motion.div
+                key={activeFleet.image}
+                className="hero-panel-image-wrap"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.45 }}
+              >
+                <Image src={activeFleet.image} alt={activeFleet.alt} width={960} height={720} priority className="hero-panel-image" />
+              </motion.div>
+              <div className="hero-panel-overlay">
+                <span className="hero-panel-tag">{activeFleet.badge}</span>
+                <strong>{activeFleet.name}</strong>
+                <p>{activeFleet.description}</p>
+              </div>
+
+              <button type="button" className="hero-nav hero-nav-prev" aria-label="Previous car" onClick={goToPreviousFleet}>
+                <ChevronLeft size={18} />
+              </button>
+              <button type="button" className="hero-nav hero-nav-next" aria-label="Next car" onClick={goToNextFleet}>
+                <ChevronRight size={18} />
+              </button>
             </div>
 
-            <div className="hero-panel-cards">
+            <div className="hero-panel-meta">
+              <div className="hero-panel-specs">
+                <span>{activeFleet.specs}</span>
+                <strong>{activeFleet.price}</strong>
+                <p>{activeFleet.description}</p>
+              </div>
+
+              <div className="hero-panel-actions">
+                <Link href="/purchase" className="btn btn-small">
+                  Booking unit ini
+                </Link>
+                <span>Booking cepat · Respon 24/7</span>
+              </div>
+            </div>
+
+            <div className="hero-strip">
               {heroStats.map((stat) => (
                 <div key={stat.label} className="hero-panel-card">
                   <strong>{stat.value}</strong>
@@ -79,13 +140,43 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-
-            <div className="hero-panel-footnote">
-              <span>Area layanan Makassar dan sekitarnya</span>
-              <span>Respon cepat untuk pribadi dan corporate</span>
-            </div>
           </motion.div>
         </div>
+
+        <div className="hero-thumb-row" aria-label="Armada carousel thumbnails">
+          {heroFleet.map((vehicle, index) => (
+            <button
+              type="button"
+              key={vehicle.name}
+              className={`hero-thumb ${index === activeFleetIndex ? 'is-active' : ''}`}
+              onClick={() => setActiveFleetIndex(index)}
+            >
+              <Image src={vehicle.image} alt={vehicle.alt} width={180} height={120} className="hero-thumb-image" />
+              <span>{vehicle.name}</span>
+            </button>
+          ))}
+        </div>
+      </motion.section>
+
+      <motion.section className="fleet-strip" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={sectionReveal}>
+        <div className="fleet-strip-head">
+          <p className="section-kicker">
+            <CarFront size={16} /> Armada Pilihan
+          </p>
+          <h2>Visual armada yang langsung terasa</h2>
+        </div>
+
+        <motion.div className="fleet-strip-grid" variants={listReveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+          {fleet.slice(0, 3).map((vehicle) => (
+            <motion.article key={vehicle.name} className="fleet-strip-card" variants={cardReveal} whileHover={{ y: -6 }}>
+              <Image src={vehicle.image} alt={vehicle.alt} width={640} height={420} className="fleet-strip-image" />
+              <div className="fleet-strip-copy">
+                <strong>{vehicle.name}</strong>
+                <span>{vehicle.price}</span>
+              </div>
+            </motion.article>
+          ))}
+        </motion.div>
       </motion.section>
 
       <motion.section className="tentang" id="tentang" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={sectionReveal}>
@@ -233,9 +324,14 @@ export default function HomePage() {
             />
           </div>
 
-          <motion.a href="https://wa.me/6281234567890" className="btn contact-btn" whileHover={{ y: -2 }}>
-            Hubungi via WhatsApp
-          </motion.a>
+          <motion.div className="contact-card" variants={cardReveal} whileHover={{ y: -3 }}>
+            <p className="contact-card-label">Respon cepat</p>
+            <h3>Hubungi via WhatsApp</h3>
+            <p>Kirim kebutuhan sewa Anda, lalu tim kami bantu cek unit, jadwal, dan harga.</p>
+            <motion.a href="https://wa.me/6281234567890" className="btn contact-btn" whileHover={{ y: -2 }}>
+              Chat Sekarang
+            </motion.a>
+          </motion.div>
         </div>
       </motion.section>
 
